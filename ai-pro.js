@@ -115,7 +115,7 @@
             }
         }
         if (quota.length) throw new Error(`API Key đã hết quota miễn phí trên các mô hình: ${quota.join(', ')}. Hãy chờ vài phút hoặc dùng API Key khác.`);
-        throw lastErr || new Error('Không kết nối được Gemini API.');
+        throw lastErr || new Error('Không kết nối được máy chủ AI.');
     };
 
     /* ------------------------- Trả lời cục bộ ------------------------- */
@@ -236,8 +236,8 @@
         container.innerHTML = `
             <div class="chat-empty">
                 <div class="chat-empty-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-                <h3>Trợ lý dự án TVTK 110kV</h3>
-                <p>Hỏi bằng tiếng Việt về tiến độ, vướng mắc, doanh thu, hóa đơn hay báo cáo tuần. ${this.ai.hasApiKey() ? 'Đang dùng Gemini.' : 'Chưa có API Key: trợ lý trả lời bằng tìm kiếm cục bộ.'}</p>
+                <h3>Trợ lý chat 1</h3>
+                <p>Hỏi bằng tiếng Việt về tiến độ, vướng mắc, doanh thu, hóa đơn hay báo cáo tuần. ${this.ai.hasApiKey() ? 'Đang dùng API Key đã lưu.' : 'Chưa có API Key: trợ lý trả lời bằng tìm kiếm cục bộ.'}</p>
                 <div class="chat-empty-chips">
                     ${['Tóm tắt báo cáo SXKD tuần này', 'Các dự án chậm tiến độ', 'Tuần này xuất bao nhiêu hóa đơn?', 'Dự án Từ Sơn đang vướng gì?', 'Các dự án ở Quảng Ninh', 'Số liệu tổng quan'].map(q => `<button class="preset-chip" data-prompt="${esc(q)}">${esc(q)}</button>`).join('')}
                 </div>
@@ -302,35 +302,15 @@
         }
     };
 
-    /* ------------------------- Cửa sổ nổi ------------------------- */
-
-    P.openChatDock = function (open) {
-        const dock = document.getElementById('ai-dock');
-        const ws = document.getElementById('chat-workspace');
-        const home = document.getElementById('chat-workspace-home');
-        const onTab = document.getElementById('tab-ai-chat').classList.contains('active');
-        if (open && !onTab) {
-            document.getElementById('ai-dock-body').appendChild(ws);
-            dock.classList.add('open');
-            setTimeout(() => document.getElementById('chat-input-box').focus(), 50);
-        } else {
-            dock.classList.remove('open');
-            home.appendChild(ws);
-        }
-        const c = document.getElementById('chat-messages-container');
-        c.scrollTop = c.scrollHeight;
-    };
-
     const origSwitch = P.switchTab;
     P.switchTab = function (tabId) {
         origSwitch.call(this, tabId);
-        const fab = document.getElementById('ai-fab');
         if (tabId === 'ai-chat') {
-            this.openChatDock(false);
-            if (fab) fab.style.display = 'none';
+            const h1 = document.getElementById('page-title');
+            const p = document.getElementById('page-subtitle');
+            if (h1) h1.innerText = 'Trợ lý chat 1';
+            if (p) p.innerText = 'Hỏi đáp nhanh về dự án, tiến độ, hóa đơn và báo cáo tuần';
             setTimeout(() => document.getElementById('chat-input-box').focus(), 50);
-        } else if (fab) {
-            fab.style.display = '';
         }
     };
 
@@ -338,7 +318,7 @@
     P.updateApiStatus = function (hasKey) {
         origUpdateApi.call(this, hasKey);
         const m = document.getElementById('chat-mode-label');
-        if (m) m.innerHTML = hasKey ? `<span class="dot dot-live"></span> Gemini · ${esc(this.ai.model)}` : '<span class="dot"></span> Tìm kiếm cục bộ (chưa có API Key)';
+        if (m) m.innerHTML = hasKey ? `<span class="dot dot-live"></span> Đang hoạt động · ${esc(this.ai.model)}` : '<span class="dot"></span> Tìm kiếm cục bộ (chưa có API Key)';
     };
 
     const origSetup = P.setupEventListeners;
@@ -347,19 +327,6 @@
         const input = document.getElementById('chat-input-box');
         input.addEventListener('input', () => { input.style.height = ''; input.style.height = Math.min(input.scrollHeight, 160) + 'px'; });
         document.getElementById('btn-clear-chat').addEventListener('click', () => { if (confirm('Xóa toàn bộ hội thoại?')) this.clearChat(); });
-        document.getElementById('ai-fab').addEventListener('click', () => this.openChatDock(true));
-        document.getElementById('ai-dock-close').addEventListener('click', () => this.openChatDock(false));
-        document.getElementById('ai-dock-expand').addEventListener('click', () => { this.openChatDock(false); this.switchTab('ai-chat'); });
-        document.addEventListener('keydown', e => {
-            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-                e.preventDefault();
-                const dock = document.getElementById('ai-dock');
-                if (document.getElementById('tab-ai-chat').classList.contains('active')) input.focus();
-                else this.openChatDock(!dock.classList.contains('open'));
-            } else if (e.key === 'Escape' && document.getElementById('ai-dock').classList.contains('open')) {
-                this.openChatDock(false);
-            }
-        });
         this.restoreChat();
     };
 })();

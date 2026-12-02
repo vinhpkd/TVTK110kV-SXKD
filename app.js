@@ -384,7 +384,7 @@ class ProjectApp {
         const badge = document.getElementById('api-status-badge');
         if (hasKey) {
             badge.className = 'api-status-label status-key-ok';
-            badge.innerHTML = '<i class="fa-solid fa-circle-check"></i> Trợ lý AI đang hoạt động (Gemini Live)';
+            badge.innerHTML = '<i class="fa-solid fa-circle-check"></i> Trợ lý chat 1 đang hoạt động';
         } else {
             badge.className = 'api-status-label status-key-missing';
             badge.innerHTML = '<i class="fa-solid fa-circle-info"></i> Chưa có API Key (Đang dùng công cụ tìm kiếm cục bộ)';
@@ -438,7 +438,7 @@ class ProjectApp {
             p.innerText = 'Phần TVTK 110/220kV theo mẫu Word của phòng, số liệu từ Google Sheets';
             if (window.sxkd) window.sxkd.render();
         } else if (tabId === 'ai-chat') {
-            h1.innerText = 'Trợ lý Chat AI';
+            h1.innerText = 'Trợ lý chat 1';
             p.innerText = 'Trò chuyện thông minh, tìm kiếm ngữ nghĩa về toàn bộ dự án';
         }
     }

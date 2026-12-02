@@ -265,3 +265,28 @@ body.light-theme ::-webkit-scrollbar-thumb { background: rgba(15, 23, 42, 0.18);
     .ai-fab span { display: none; }
     .ai-fab { padding: 15px; }
 }
+
+/* ---------- Trợ lý chat 2 ---------- */
+.a2-dock { flex-direction: column; }
+.a2-dock.open { display: flex; }
+.a2-dock.a2-big { width: min(860px, calc(100vw - 32px)); height: calc(100vh - 44px); }
+.a2-context { font-weight: 500; opacity: 0.85; font-size: 0.74rem; margin-left: 4px; }
+.a2-bar-actions { display: flex; }
+.a2-messages { flex: 1; min-height: 0; overflow-y: auto; }
+.a2-dock .chat-input-area { border-top: 1px solid var(--border-color); }
+#a2-input { flex: 1; background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 10px; color: var(--text-color); padding: 11px 14px; font-family: 'Inter', sans-serif; font-size: 0.875rem; outline: none; resize: none; min-height: 44px; max-height: 160px; line-height: 1.4; }
+#a2-input:focus { border-color: var(--primary-color); box-shadow: 0 0 0 3px var(--primary-glow); }
+#a2-send { width: 44px; height: 44px; padding: 0; border-radius: 10px; flex-shrink: 0; }
+.a2-settings { padding: 18px; overflow-y: auto; flex: 1; font-size: 0.84rem; color: var(--text-desc); }
+.a2-settings h4 { color: var(--text-color); font-size: 0.95rem; margin-bottom: 8px; display: flex; gap: 8px; align-items: center; }
+.a2-settings h4 i { color: var(--primary-color); }
+.a2-settings p { line-height: 1.5; margin-bottom: 8px; }
+.a2-settings code { background: var(--table-header-bg); padding: 1px 5px; border-radius: 4px; }
+.a2-note { margin-top: 12px; font-size: 0.76rem; color: var(--text-muted); }
+.a2-note a { color: var(--primary-color); }
+.a2-status { display: flex; align-items: center; gap: 10px; color: var(--text-muted); font-size: 0.82rem; }
+.typing-dots { display: inline-flex; gap: 4px; }
+.typing-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--primary-color); animation: typing 1.2s infinite ease-in-out; }
+.typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+[hidden] { display: none !important; }

@@ -67,24 +67,17 @@
                     </li>
                     <li class="nav-group">Báo cáo</li>
                     <li>
-                        <button class="nav-btn" data-tab="weekly-report">
-                            <i class="fa-solid fa-file-invoice"></i>
-                            <span>Báo cáo tuần</span>
-                        </button>
-                    </li>
-                    <li>
                         <button class="nav-btn" data-tab="sxkd-report">
                             <i class="fa-solid fa-file-word"></i>
                             <span>Báo cáo SXKD tuần</span>
                             <span class="badge bg-emerald">Mới</span>
                         </button>
                     </li>
-                    <li class="nav-group">Trợ lý</li>
+                    <li class="nav-group">Trợ lý chat</li>
                     <li>
                         <button class="nav-btn" data-tab="ai-chat">
                             <i class="fa-solid fa-comments-dollar"></i>
-                            <span>Trợ lý Chat AI</span>
-                            <span class="badge bg-cyan">Gemini</span>
+                            <span>Trợ lý chat 1</span>
                         </button>
                     </li>
                 </ul>
@@ -720,46 +713,6 @@
                     </div>
                 </section>
 
-                <!-- Tab: Weekly Report (Trích xuất trực tiếp Cột B -> I sheet "Báo cáo") -->
-                <section id="tab-weekly-report" class="tab-pane">
-                    <div class="report-layout">
-                        <!-- Action & Info Toolbar -->
-                        <div class="filter-panel mb-4" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 16px 20px;">
-                            <div>
-                                <h3 style="margin: 0 0 4px 0; font-size: 1.15rem; font-weight: 700; color: var(--text-primary);">
-                                    <i class="fa-solid fa-file-lines text-cyan mr-2"></i> Báo cáo tổng hợp tiến độ
-                                </h3>
-                                <p style="margin: 0; font-size: 0.85rem; color: var(--text-secondary);">
-                                    Báo cáo tổng hợp tiến độ tự động cập nhật
-                                </p>
-                            </div>
-                            <div class="flex-gap" style="display: flex; gap: 10px; flex-wrap: wrap;">
-                                <button id="btn-sync-report" class="btn btn-primary btn-sm" onclick="app.syncData(true)">
-                                    <i class="fa-solid fa-arrows-rotate"></i> Cập nhật Google Sheets
-                                </button>
-                                <button id="btn-copy-report" class="btn btn-secondary btn-sm" onclick="app.copyWeeklyReport()">
-                                    <i class="fa-regular fa-copy"></i> Sao chép báo cáo
-                                </button>
-                                <button id="btn-export-word" class="btn btn-emerald btn-sm" onclick="app.exportWeeklyReportWord()">
-                                    <i class="fa-solid fa-file-word"></i> Xuất file Word (.docx)
-                                </button>
-                                <button id="btn-download-report" class="btn btn-secondary btn-sm" onclick="app.downloadWeeklyReportTxt()">
-                                    <i class="fa-solid fa-download"></i> Tải file .txt
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Report display card -->
-                        <div class="data-card">
-                            <div class="report-content-wrapper" style="padding: 24px; background: rgba(0,0,0,0.15); border-radius: var(--border-radius-lg);">
-                                <div id="report-html-output" class="weekly-report-content" style="font-family: 'Times New Roman', Times, serif !important; font-size: 13pt !important; line-height: 1.6;">
-                                    Đang tải dữ liệu báo cáo...
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
                 <!-- Tab: Báo cáo SXKD tuần (phần TVTK 110/220kV theo mẫu Word của phòng) -->
                 <section id="tab-sxkd-report" class="tab-pane">
                     <div class="sxkd-layout">
@@ -827,7 +780,7 @@
                                 </div>
                             </div>
                             <div class="settings-card">
-                                <h4><i class="fa-solid fa-key"></i> Kết nối Google Gemini</h4>
+                                <h4><i class="fa-solid fa-key"></i> API Key cho trợ lý chat 1</h4>
                                 <p class="text-muted">Có API Key, trợ lý hiểu câu hỏi tự nhiên và câu hỏi nối tiếp. Không có Key vẫn dùng được tìm kiếm cục bộ.</p>
                                 <div class="form-group mt-2">
                                     <label for="api-model-select" class="ai-label">Mô hình</label>
@@ -866,7 +819,7 @@
                                     <div class="chat-header-title">
                                         <div class="chat-header-icon"><i class="fa-solid fa-robot"></i></div>
                                         <div>
-                                            <strong>Trợ lý dự án</strong>
+                                            <strong>Trợ lý chat 1</strong>
                                             <span id="chat-mode-label" class="chat-mode-label"></span>
                                         </div>
                                     </div>
@@ -887,19 +840,45 @@
             </div>
         </main>
 
-        <!-- Trợ lý AI nổi: mở ở mọi trang (Ctrl+K) -->
-        <button id="ai-fab" class="ai-fab" title="Trợ lý AI (Ctrl+K)">
-            <i class="fa-solid fa-comments"></i><span>Hỏi trợ lý</span>
+        <!-- Trợ lý chat 2: mở ở mọi mục (Ctrl+K) -->
+        <button id="a2-fab" class="ai-fab" title="Trợ lý chat 2 (Ctrl+K)">
+            <i class="fa-solid fa-wand-magic-sparkles"></i><span>Trợ lý chat 2</span>
         </button>
-        <div id="ai-dock" class="ai-dock" role="dialog" aria-label="Trợ lý AI">
+        <div id="a2-dock" class="ai-dock a2-dock" role="dialog" aria-label="Trợ lý chat 2">
             <div class="ai-dock-bar">
-                <span><i class="fa-solid fa-robot"></i> Trợ lý AI</span>
-                <div>
-                    <button id="ai-dock-expand" class="ai-dock-btn" title="Mở toàn trang"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></button>
-                    <button id="ai-dock-close" class="ai-dock-btn" title="Đóng (Esc)"><i class="fa-solid fa-xmark"></i></button>
+                <span><i class="fa-solid fa-wand-magic-sparkles"></i> Trợ lý chat 2 <small id="a2-context" class="a2-context"></small></span>
+                <div class="a2-bar-actions">
+                    <button id="a2-new" class="ai-dock-btn" title="Cuộc trò chuyện mới"><i class="fa-regular fa-pen-to-square"></i></button>
+                    <button id="a2-settings-btn" class="ai-dock-btn" title="Cài đặt"><i class="fa-solid fa-gear"></i></button>
+                    <button id="a2-expand" class="ai-dock-btn" title="Phóng to / thu nhỏ"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></button>
+                    <button id="a2-close" class="ai-dock-btn" title="Đóng (Esc)"><i class="fa-solid fa-xmark"></i></button>
                 </div>
             </div>
-            <div id="ai-dock-body" class="ai-dock-body"></div>
+            <div id="a2-settings" class="a2-settings" hidden>
+                <h4><i class="fa-solid fa-key"></i> Kết nối trợ lý chat 2</h4>
+                <p>Trợ lý chat 2 cần một API Key riêng (bắt đầu bằng <code>sk-ant-</code>). Key chỉ lưu trên trình duyệt của máy này và chỉ gửi thẳng tới máy chủ của nhà cung cấp, không đi qua nơi nào khác.</p>
+                <label class="ai-label" for="a2-key">API Key</label>
+                <div class="input-with-button">
+                    <input type="password" id="a2-key" placeholder="sk-ant-..." autocomplete="off">
+                    <button id="a2-key-toggle" class="btn btn-secondary btn-icon-only" title="Hiện/ẩn"><i class="fa-solid fa-eye"></i></button>
+                </div>
+                <label class="ai-label" for="a2-model">Chế độ</label>
+                <select id="a2-model" class="ai-select">
+                    <option value="claude-opus-5-5">Thông minh nhất (khuyên dùng)</option>
+                    <option value="claude-sonnet-5-5">Nhanh và tiết kiệm hơn</option>
+                </select>
+                <div class="flex-gap mt-2">
+                    <button id="a2-save" class="btn btn-primary btn-sm">Lưu</button>
+                    <button id="a2-clear-key" class="btn btn-secondary btn-sm">Xóa Key</button>
+                    <button id="a2-settings-close" class="btn btn-secondary btn-sm">Quay lại</button>
+                </div>
+                <p class="a2-note">Lấy Key tại <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">console.anthropic.com</a> (cần nạp tiền vào tài khoản API). Nên đặt hạn mức chi tiêu cho Key và không lưu Key trên máy dùng chung.</p>
+            </div>
+            <div id="a2-messages" class="chat-messages-area a2-messages"></div>
+            <div class="chat-input-area">
+                <textarea id="a2-input" rows="1" placeholder="Hỏi bất cứ điều gì về dự án, tiến độ, doanh thu, báo cáo..."></textarea>
+                <button id="a2-send" class="btn btn-primary" title="Gửi"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
         </div>
 
         <!-- Project Detail Drawer/Modal -->
@@ -931,7 +910,7 @@
                         <p class="text-muted mt-1" style="font-size:0.8rem;">Dữ liệu sẽ được đồng bộ động trực tiếp từ Google Sheet này mỗi khi trang tải hoặc khi bấm nút đồng bộ.</p>
                     </div>
                     <div class="form-group mt-3">
-                        <label for="modal-api-model">Mô hình Gemini</label>
+                        <label for="modal-api-model">Mô hình của trợ lý chat 1</label>
                         <select id="modal-api-model" style="width:100%; padding:10px; margin-top:5px; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-color);">
                             <option value="gemini-2.5-flash" selected>gemini-2.5-flash (Mới nhất — Nhanh, Đề xuất)</option>
                             <option value="gemini-2.5-pro">gemini-2.5-pro (Mới nhất — Chất lượng cao, Suy luận sâu)</option>
@@ -940,7 +919,7 @@
                         </select>
                     </div>
                     <div class="form-group mt-3">
-                        <label for="modal-api-key">Google Gemini API Key</label>
+                        <label for="modal-api-key">API Key của trợ lý chat 1 (Google AI Studio)</label>
                         <input type="password" id="modal-api-key" style="width:100%; padding:10px; margin-top:5px; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-color);" placeholder="Nhập API Key ở đây...">
                     </div>
                     <div class="mt-3 flex-gap flex-end">
@@ -1054,5 +1033,6 @@
     <script src="chat-helper.js"></script>
     <script src="app.js"></script>
     <script src="ai-pro.js"></script>
+    <script type="module" src="assistant2.js"></script>
 </body>
 </html>
